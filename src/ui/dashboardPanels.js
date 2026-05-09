@@ -1,34 +1,46 @@
 import { renderTelemetryDashboard } from "./telemetryDashboard.js";
+import { formatNumber } from "../utils/format.js";
 
 export function renderDashboardPanels(root = document, state) {
   renderTelemetryDashboard(root.getElementById("telemetry-dashboard"), state);
-  renderSolarMonitor(root.getElementById("solar-monitor"));
+  renderSolarMonitor(root.getElementById("solar-monitor"), state);
   renderImageViewer(root.getElementById("image-viewer"));
   renderCommandPanel(root.getElementById("command-panel"));
-  renderActiveAlerts(root.getElementById("active-alerts"));
 }
 
-function renderSolarMonitor(container) {
+function renderSolarMonitor(container, state) {
   if (!container) return;
 
+  const science = state?.science ?? {};
+  const status = getSolarMonitorStatus(science, state?.alerts ?? []);
+  const predictedEvents = science.predictedEvents ?? [];
+
   container.innerHTML = `
-    <h2>Solar Monitor <span class="status-pill status-warning">Watch</span></h2>
+    <h2>Solar Monitor <span class="status-pill status-${escapeHtml(status)}">${escapeHtml(status)}</span></h2>
     <div class="panel-stack">
       <div class="solar-strip">
         <div>
           <span class="panel-kicker">Sunspots</span>
-          <strong>84</strong>
+          <strong>${escapeHtml(formatNumber(science.sunspotNumber))}</strong>
         </div>
         <div>
           <span class="panel-kicker">Flux</span>
-          <strong>147 sfu</strong>
+          <strong>${escapeHtml(formatNumber(science.meanMagneticFluxGauss))} G</strong>
         </div>
         <div>
           <span class="panel-kicker">Flare Risk</span>
-          <strong>18%</strong>
+          <strong>${escapeHtml(formatNumber(science.flareProbabilityPercent))}%</strong>
+        </div>
+        <div>
+          <span class="panel-kicker">Jellyfish</span>
+          <strong>${escapeHtml(formatNumber(science.jellyfishEventScore))}</strong>
         </div>
       </div>
-      <p class="placeholder">MAGPIE science stream reserved for upcoming samples.</p>
+      <div class="command-preview">
+        <span>Magnetic Complexity</span>
+        <strong>${escapeHtml(science.magneticComplexity ?? "--")}</strong>
+      </div>
+      <p class="placeholder">${escapeHtml(formatPredictedEvents(predictedEvents))}</p>
     </div>
   `;
 }
@@ -68,15 +80,29 @@ function renderCommandPanel(container) {
   `;
 }
 
-function renderActiveAlerts(container) {
-  if (!container) return;
+function getSolarMonitorStatus(science, alerts) {
+  const hasCriticalScienceAlert = alerts.some((alert) => (
+    alert.status === "active"
+    && alert.category === "science"
+    && alert.severity === "critical"
+  ));
+  const hasScienceAlert = alerts.some((alert) => alert.status === "active" && alert.category === "science");
 
-  container.innerHTML = `
-    <h2>Active Alerts <span class="status-pill status-normal">Clear</span></h2>
-    <div class="alert-row">
-      <span>Current alert state</span>
-      <strong>No active alerts</strong>
-      <span>Rules service is ready for later telemetry evaluation.</span>
-    </div>
-  `;
+  if (hasCriticalScienceAlert) return "critical";
+  if (hasScienceAlert || science.cmeRisk === "high") return "warning";
+  return "normal";
+}
+
+function formatPredictedEvents(events) {
+  if (!events.length) return "No predicted science events.";
+  return events.map((event) => event.label ?? event.type ?? event).join(", ");
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }

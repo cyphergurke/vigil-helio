@@ -1,12 +1,23 @@
 import {
+  SCIENCE_HISTORY_FIELDS,
   TELEMETRY_HISTORY_FIELDS,
   addHistoryPoint,
   createInitialState,
   resetState
 } from "./state/store.js";
-import { evaluateTelemetry } from "./rules/telemetryRules.js";
+import {
+  evaluateTelemetry,
+  evaluateTelemetryAnomalies,
+  getTelemetryAnomalySources
+} from "./rules/telemetryRules.js";
+import {
+  evaluateScienceAnomalies,
+  getScienceAnomalySources
+} from "./rules/scienceRules.js";
+import { syncAnomalyAlerts, syncTelemetryAlerts } from "./services/alerts.js";
 import { addLog } from "./services/logger.js";
 import { updateMission } from "./simulation/mission.js";
+import { createScienceSample } from "./simulation/science.js";
 import { createTelemetrySample } from "./simulation/telemetry.js";
 import { renderApp } from "./ui/render.js";
 import { bindSimulationControls } from "./ui/simulationControls.js";
@@ -28,9 +39,17 @@ export function runSimulationTick(state, root = document) {
     now
   });
   const telemetryStatuses = evaluateTelemetry(telemetrySample);
+  const telemetryAnomalies = evaluateTelemetryAnomalies(telemetrySample, state.telemetryHistory, { now });
+  const scienceSample = createScienceSample(state.science, {
+    tickCount: nextTickCount,
+    now
+  });
+  const scienceAnomalies = evaluateScienceAnomalies(scienceSample, state.scienceHistory);
 
   state.telemetry = telemetrySample;
+  state.science = scienceSample;
   state.mission.dataRateMbps = telemetrySample.dataRateMbps;
+  state.mission.spaceWeatherLevel = deriveSpaceWeatherLevel(scienceSample, scienceAnomalies);
   TELEMETRY_HISTORY_FIELDS.forEach((fieldName) => {
     state.telemetryHistory = addHistoryPoint(state.telemetryHistory, fieldName, {
       timestamp: telemetrySample.timestamp,
@@ -38,6 +57,15 @@ export function runSimulationTick(state, root = document) {
       status: telemetryStatuses[fieldName] ?? "normal"
     });
   });
+  SCIENCE_HISTORY_FIELDS.forEach((fieldName) => {
+    state.scienceHistory = addHistoryPoint(state.scienceHistory, fieldName, {
+      timestamp: scienceSample.timestamp,
+      value: scienceSample[fieldName]
+    });
+  });
+  syncTelemetryAlerts(state, telemetryStatuses, telemetrySample);
+  syncAnomalyAlerts(state, telemetryAnomalies, getTelemetryAnomalySources());
+  syncAnomalyAlerts(state, scienceAnomalies, getScienceAnomalySources());
 
   state.simulation.tickCount = nextTickCount;
   state.simulation.lastTickAt = now;
@@ -113,4 +141,11 @@ export function startApp(root = document) {
 if (typeof document !== "undefined") {
   globalThis.__HELIO_ODDITY_MODULE_LOADED__ = true;
   startApp(document);
+}
+
+function deriveSpaceWeatherLevel(scienceSample, scienceAnomalies = []) {
+  if (scienceAnomalies.some((anomaly) => anomaly.severity === "critical")) return "SEVERE";
+  if (scienceSample.cmeRisk === "high" || scienceAnomalies.length > 0) return "STORM";
+  if (scienceSample.cmeRisk === "medium" || scienceSample.flareProbabilityPercent > 45) return "ELEVATED";
+  return "QUIET";
 }

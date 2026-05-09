@@ -106,7 +106,7 @@ export function createTelemetrySample(
     const previousValue = Number.isFinite(previousSample[fieldName])
       ? previousSample[fieldName]
       : profile.base;
-    const generatedValue = generateTelemetryValue(profile, previousValue, tickCount, index);
+    const generatedValue = generateTelemetryValue(fieldName, profile, previousValue, tickCount, index);
 
     sample[fieldName] = roundTo(generatedValue, profile.precision);
   });
@@ -114,7 +114,10 @@ export function createTelemetrySample(
   return sample;
 }
 
-function generateTelemetryValue(profile, previousValue, tickCount, index) {
+function generateTelemetryValue(fieldName, profile, previousValue, tickCount, index) {
+  const scenarioValue = getScenarioValue(fieldName, tickCount);
+  if (Number.isFinite(scenarioValue)) return scenarioValue;
+
   const phase = (tickCount + index * 3) / profile.period;
   const target = profile.base + Math.sin(phase) * profile.amplitude;
   const noisyTarget = target + randomBetween(-profile.noise, profile.noise);
@@ -122,6 +125,19 @@ function generateTelemetryValue(profile, previousValue, tickCount, index) {
   const nextValue = previousValue * 0.68 + (noisyTarget + outlierOffset) * 0.32;
 
   return clamp(nextValue, profile.min, profile.max);
+}
+
+function getScenarioValue(fieldName, tickCount) {
+  const phase = tickCount % 140;
+
+  if (fieldName === "detectorTemperatureC" && phase >= 18 && phase <= 20) return -18.2;
+  if (fieldName === "onboardStoragePercent" && phase >= 36 && phase <= 39) return 91;
+  if (fieldName === "radiationCounterCps" && phase === 54) return 168;
+  if (fieldName === "dataRateMbps" && phase >= 66 && phase <= 68) return 0;
+  if (fieldName === "pointingErrorArcsec" && phase >= 78 && phase <= 80) return 4.9;
+  if (fieldName === "cpuLoadPercent" && phase >= 92 && phase <= 124) return 91;
+
+  return null;
 }
 
 function getOutlierOffset(profile, tickCount, index) {
