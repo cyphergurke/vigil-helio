@@ -146,6 +146,12 @@
   border-color: var(--accent-primary);
 }
 
+.button:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .button-secondary {
   color: var(--accent-primary);
 }

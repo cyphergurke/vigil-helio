@@ -1,7 +1,8 @@
-import { createInitialState } from "./state/store.js";
+import { createInitialState, resetState } from "./state/store.js";
 import { addLog } from "./services/logger.js";
 import { updateMission } from "./simulation/mission.js";
 import { renderApp } from "./ui/render.js";
+import { bindSimulationControls } from "./ui/simulationControls.js";
 
 export function runSimulationTick(state, root = document) {
   if (!state.simulation.running) return state;
@@ -21,6 +22,47 @@ export function runSimulationTick(state, root = document) {
   return state;
 }
 
+export function pauseSimulation(state, root = document) {
+  if (!state.simulation.running) return state;
+
+  state.simulation.running = false;
+  addLog(state, {
+    severity: "NOTICE",
+    subsystem: "Simulation",
+    message: "Simulation paused"
+  });
+  renderApp(state, root);
+  return state;
+}
+
+export function resumeSimulation(state, root = document) {
+  if (state.simulation.running) return state;
+
+  state.simulation.running = true;
+  addLog(state, {
+    severity: "NOTICE",
+    subsystem: "Simulation",
+    message: "Simulation resumed"
+  });
+  renderApp(state, root);
+  return state;
+}
+
+export function resetSimulation(state, root = document) {
+  const freshState = resetState();
+  Object.keys(state).forEach((key) => {
+    delete state[key];
+  });
+  Object.assign(state, freshState);
+  addLog(state, {
+    severity: "NOTICE",
+    subsystem: "Simulation",
+    message: "Simulation reset"
+  });
+  renderApp(state, root);
+  return state;
+}
+
 export function startApp(root = document) {
   const state = createInitialState();
   addLog(state, {
@@ -29,6 +71,11 @@ export function startApp(root = document) {
     message: "Simulation started"
   });
   renderApp(state, root);
+  bindSimulationControls(root.getElementById("simulation-controls"), {
+    pause: () => pauseSimulation(state, root),
+    resume: () => resumeSimulation(state, root),
+    reset: () => resetSimulation(state, root)
+  });
 
   setInterval(() => {
     runSimulationTick(state, root);

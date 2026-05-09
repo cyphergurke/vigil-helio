@@ -16,6 +16,6 @@ export function createLogEntry({ severity = "INFO", subsystem = "System", messag
 }
 
 export function addLog(state, entry) {
-  state.logs = [createLogEntry(entry), ...state.logs].slice(0, MAX_LOG_ENTRIES);
+  state.logs = [...state.logs, createLogEntry(entry)].slice(-MAX_LOG_ENTRIES);
   return state;
 }
