@@ -12,6 +12,11 @@
 
     const missionOverview = document.getElementById("mission-overview");
     const simulationControls = document.getElementById("simulation-controls");
+    const telemetryDashboard = document.getElementById("telemetry-dashboard");
+    const solarMonitor = document.getElementById("solar-monitor");
+    const imageViewer = document.getElementById("image-viewer");
+    const commandPanel = document.getElementById("command-panel");
+    const activeAlerts = document.getElementById("active-alerts");
     const operationsLog = document.getElementById("operations-log");
     const now = new Date().toISOString();
 
@@ -20,13 +25,15 @@
         <h2>Mission Overview</h2>
         <dl class="metric-grid">
           <div><dt>MET</dt><dd>00:00:00</dd></div>
-          <div><dt>Position</dt><dd>L5 transfer arc</dd></div>
+          <div><dt>Position</dt><dd>L5-like orbit</dd></div>
           <div><dt>Connection</dt><dd>CONNECTED</dd></div>
-          <div><dt>Delay</dt><dd>312s</dd></div>
+          <div><dt>Delay</dt><dd>300s</dd></div>
           <div><dt>Mode</dt><dd>NOMINAL</dd></div>
           <div><dt>Last Contact</dt><dd>${formatTimestamp(now)}</dd></div>
-          <div><dt>Data Rate</dt><dd>128 kbps</dd></div>
+          <div><dt>Data Rate</dt><dd>0 Mbps</dd></div>
           <div><dt>Space Weather</dt><dd>QUIET</dd></div>
+          <div><dt>Alarm Status</dt><dd>NONE</dd></div>
+          <div><dt>Scenario</dt><dd>Baseline operations</dd></div>
         </dl>
       `;
     }
@@ -40,6 +47,58 @@
           <button class="button" type="button" data-action="reset">Reset</button>
         </div>
         <p class="placeholder">State: running</p>
+      `;
+    }
+
+    if (telemetryDashboard) {
+      telemetryDashboard.innerHTML = `
+        <h2>Telemetry <span class="status-pill status-normal">Nominal</span></h2>
+        <div class="mini-grid">
+          <div class="mini-card"><span>Detector Temp</span><strong>-42.8 C</strong></div>
+          <div class="mini-card"><span>Power Draw</span><strong>418 W</strong></div>
+          <div class="mini-card"><span>Storage</span><strong>63%</strong></div>
+          <div class="mini-card"><span>Pointing Error</span><strong>0.18 arcsec</strong></div>
+        </div>
+      `;
+    }
+
+    if (solarMonitor) {
+      solarMonitor.innerHTML = `
+        <h2>Solar Monitor <span class="status-pill status-warning">Watch</span></h2>
+        <div class="solar-strip">
+          <div><span class="panel-kicker">Sunspots</span><strong>84</strong></div>
+          <div><span class="panel-kicker">Flux</span><strong>147 sfu</strong></div>
+          <div><span class="panel-kicker">Flare Risk</span><strong>18%</strong></div>
+        </div>
+      `;
+    }
+
+    if (imageViewer) {
+      imageViewer.innerHTML = `
+        <h2>Image Viewer <span class="status-pill status-normal">Standby</span></h2>
+        <div class="image-frame" aria-label="Simulated solar product placeholder">
+          <div class="image-target"></div>
+        </div>
+      `;
+    }
+
+    if (commandPanel) {
+      commandPanel.innerHTML = `
+        <h2>Command Panel <span class="status-pill status-normal">Draft</span></h2>
+        <div class="command-preview">
+          <span>Selected command</span>
+          <strong>REQUEST_HEALTH_REPORT</strong>
+        </div>
+      `;
+    }
+
+    if (activeAlerts) {
+      activeAlerts.innerHTML = `
+        <h2>Active Alerts <span class="status-pill status-normal">Clear</span></h2>
+        <div class="alert-row">
+          <span>Current alert state</span>
+          <strong>No active alerts</strong>
+        </div>
       `;
     }
 
