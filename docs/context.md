@@ -242,6 +242,16 @@ Danach schrittweise:
 * `docs/approach.md`: konkrete Vorgehensweise und Architekturregeln
 * `docs/context.md`: dieses Session-Kontextdokument
 
+## Aktueller Implementierungsstand
+
+* M0.2 ist umgesetzt und committed: `00111a1 Build dashboard panel layout`.
+* M1.1 ist umgesetzt und committed: `b663d0e Implement central app state`.
+* Die App hat eine direkte Arbeitskonsole mit dunklem Dashboard-Layout, globalem Statusbereich und Shell-Panels fuer Mission Overview, Simulation Controls, Telemetry, Solar Monitor, Image Viewer, Command Panel, Active Alerts und Operations Log.
+* `src/state/store.js` enthaelt den zentralen State nach `docs/data-model.md`, inklusive initialer Mission-, Telemetry-, Science-, Simulation- und UI-Strukturen sowie History-Helpern.
+* Aktuell gibt es noch keine komplexe Simulation, keine Charts, keine Canvas-Visualisierung, keine Anomaly Detection und keine Command-Validierung.
+
 ## Arbeitsregel fuer neue Chats
 
 Bei neuen Implementierungsschritten zuerst den kleinsten sinnvollen vertikalen Schnitt umsetzen, dann verifizieren. Keine grossen unverbundenen UI-Bloecke bauen. Struktur, Datenfluss und Nachvollziehbarkeit sind wichtiger als schnelle optische Vollstaendigkeit.
+
+Abgeschlossene Aenderungen sollen nach erfolgreicher Verifikation committed werden. Sinnvolle Meilenstein- oder Themen-Schnitte getrennt committen, z. B. Layout getrennt von State- oder Service-Logik. Vor jedem Commit `git status` und den relevanten Diff pruefen; keine fremden oder unzusammenhaengenden Aenderungen mitcommitten.
