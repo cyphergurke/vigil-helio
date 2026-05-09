@@ -1,6 +1,13 @@
-import { createInitialState, resetState } from "./state/store.js";
+import {
+  TELEMETRY_HISTORY_FIELDS,
+  addHistoryPoint,
+  createInitialState,
+  resetState
+} from "./state/store.js";
+import { evaluateTelemetry } from "./rules/telemetryRules.js";
 import { addLog } from "./services/logger.js";
 import { updateMission } from "./simulation/mission.js";
+import { createTelemetrySample } from "./simulation/telemetry.js";
 import { renderApp } from "./ui/render.js";
 import { bindSimulationControls } from "./ui/simulationControls.js";
 
@@ -15,6 +22,23 @@ export function runSimulationTick(state, root = document) {
     tickCount: nextTickCount,
     now
   });
+
+  const telemetrySample = createTelemetrySample(state.telemetry, {
+    tickCount: nextTickCount,
+    now
+  });
+  const telemetryStatuses = evaluateTelemetry(telemetrySample);
+
+  state.telemetry = telemetrySample;
+  state.mission.dataRateMbps = telemetrySample.dataRateMbps;
+  TELEMETRY_HISTORY_FIELDS.forEach((fieldName) => {
+    state.telemetryHistory = addHistoryPoint(state.telemetryHistory, fieldName, {
+      timestamp: telemetrySample.timestamp,
+      value: telemetrySample[fieldName],
+      status: telemetryStatuses[fieldName] ?? "normal"
+    });
+  });
+
   state.simulation.tickCount = nextTickCount;
   state.simulation.lastTickAt = now;
 

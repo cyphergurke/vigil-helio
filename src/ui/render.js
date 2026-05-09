@@ -6,6 +6,6 @@ import { renderSimulationControls } from "./simulationControls.js";
 export function renderApp(state, root = document) {
   renderMissionOverview(root.getElementById("mission-overview"), state);
   renderSimulationControls(root.getElementById("simulation-controls"), state);
-  renderDashboardPanels(root);
+  renderDashboardPanels(root, state);
   renderOperationsLog(root.getElementById("operations-log"), state);
 }
