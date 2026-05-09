@@ -1,22 +1,49 @@
-import { formatDuration, formatTimestamp } from "../utils/format.js";
+import { formatDuration, formatNumber, formatTimestamp } from "../utils/format.js";
+
+const PLACEHOLDER = "--";
 
 export function renderMissionOverview(container, state) {
   if (!container) return;
 
-  const { mission } = state;
+  const mission = state?.mission ?? {};
+  const metrics = [
+    ["MET", formatDuration(mission.elapsedSeconds)],
+    ["Position", formatValue(mission.spacecraftPosition)],
+    ["Connection", formatValue(mission.groundStationStatus)],
+    ["Delay", formatWithUnit(mission.communicationDelaySeconds, "s")],
+    ["Mode", formatValue(mission.instrumentMode)],
+    ["Last Contact", formatTimestamp(mission.lastContactAt)],
+    ["Data Rate", formatWithUnit(mission.dataRateMbps, "Mbps", 1)],
+    ["Space Weather", formatValue(mission.spaceWeatherLevel)],
+    ["Alarm Status", formatValue(mission.activeAlarmStatus)]
+  ];
+
   container.innerHTML = `
     <h2>Mission Overview</h2>
     <dl class="metric-grid">
-      <div><dt>MET</dt><dd>${formatDuration(mission.elapsedSeconds)}</dd></div>
-      <div><dt>Position</dt><dd>${mission.spacecraftPosition}</dd></div>
-      <div><dt>Connection</dt><dd>${mission.groundStationStatus}</dd></div>
-      <div><dt>Delay</dt><dd>${mission.communicationDelaySeconds}s</dd></div>
-      <div><dt>Mode</dt><dd>${mission.instrumentMode}</dd></div>
-      <div><dt>Last Contact</dt><dd>${formatTimestamp(mission.lastContactAt)}</dd></div>
-      <div><dt>Data Rate</dt><dd>${mission.dataRateMbps} Mbps</dd></div>
-      <div><dt>Space Weather</dt><dd>${mission.spaceWeatherLevel}</dd></div>
-      <div><dt>Alarm Status</dt><dd>${mission.activeAlarmStatus}</dd></div>
-      <div><dt>Scenario</dt><dd>${mission.currentScenario}</dd></div>
+      ${metrics.map(([label, value]) => renderMetric(label, value)).join("")}
     </dl>
   `;
+}
+
+function renderMetric(label, value) {
+  return `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+}
+
+function formatValue(value) {
+  return value === null || value === undefined || value === "" ? PLACEHOLDER : String(value);
+}
+
+function formatWithUnit(value, unit, digits = 0) {
+  const formattedValue = formatNumber(value, { digits });
+  return formattedValue === PLACEHOLDER ? PLACEHOLDER : `${formattedValue} ${unit}`;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
