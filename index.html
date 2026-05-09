@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HELIO-ODDITY Console</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles/theme.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/layout.css">
@@ -12,11 +13,25 @@
 <body>
   <div id="app" class="app-shell">
     <header class="app-header">
-      <div>
+      <div class="mission-title">
         <p class="eyebrow">MAGPIE Instrument Operations</p>
         <h1>HELIO-ODDITY Console</h1>
       </div>
-      <div class="status-pill status-normal">Simulation Shell</div>
+      <div class="global-status" aria-label="Global mission status">
+        <div class="status-item">
+          <span>Mode</span>
+          <strong>NOMINAL</strong>
+        </div>
+        <div class="status-item">
+          <span>Link</span>
+          <strong>CONNECTED</strong>
+        </div>
+        <div class="status-item">
+          <span>Space Weather</span>
+          <strong>QUIET</strong>
+        </div>
+        <div class="status-pill status-normal">Simulation Shell</div>
+      </div>
     </header>
 
     <main class="console-grid" aria-label="Mission console">
@@ -30,27 +45,22 @@
 
       <section id="telemetry-dashboard" class="panel" aria-labelledby="telemetry-dashboard-title">
         <h2 id="telemetry-dashboard-title">Telemetry Dashboard</h2>
-        <p class="placeholder">Reserved for M1 telemetry cards.</p>
       </section>
 
       <section id="solar-monitor" class="panel" aria-labelledby="solar-monitor-title">
         <h2 id="solar-monitor-title">Solar Activity Monitor</h2>
-        <p class="placeholder">Reserved for science samples.</p>
       </section>
 
       <section id="image-viewer" class="panel" aria-labelledby="image-viewer-title">
         <h2 id="image-viewer-title">Image Viewer</h2>
-        <p class="placeholder">Reserved for simulated MAGPIE products.</p>
       </section>
 
       <section id="command-panel" class="panel" aria-labelledby="command-panel-title">
         <h2 id="command-panel-title">Command Panel</h2>
-        <p class="placeholder">Reserved for command preparation.</p>
       </section>
 
       <section id="active-alerts" class="panel" aria-labelledby="active-alerts-title">
         <h2 id="active-alerts-title">Active Alerts</h2>
-        <p class="placeholder">No active alerts.</p>
       </section>
 
       <section id="operations-log" class="panel panel-wide" aria-labelledby="operations-log-title">

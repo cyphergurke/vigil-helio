@@ -9,20 +9,42 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
-  padding: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
   border-bottom: 1px solid var(--border-color);
-  background: var(--panel-bg);
+  background: rgba(13, 20, 31, 0.94);
+}
+
+.mission-title {
+  min-width: 16rem;
 }
 
 .console-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-items: stretch;
   gap: var(--space-md);
   padding: var(--space-md);
 }
 
+.panel {
+  min-width: 0;
+}
+
 .panel-wide {
+  grid-column: span 3;
+}
+
+#telemetry-dashboard,
+#solar-monitor,
+#image-viewer,
+#command-panel,
+#active-alerts {
   grid-column: span 2;
+}
+
+#operations-log {
+  grid-column: span 4;
 }
 
 @media (max-width: 980px) {
@@ -35,13 +57,21 @@
   .app-header {
     align-items: flex-start;
     flex-direction: column;
+    padding: var(--space-md);
   }
 
   .console-grid {
     grid-template-columns: 1fr;
+    padding: var(--space-sm);
   }
 
-  .panel-wide {
+  .panel-wide,
+  #telemetry-dashboard,
+  #solar-monitor,
+  #image-viewer,
+  #command-panel,
+  #active-alerts,
+  #operations-log {
     grid-column: span 1;
   }
 }
