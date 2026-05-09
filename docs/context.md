@@ -31,6 +31,18 @@ Die UI soll wie eine reduzierte technische Missionskontrolle wirken: kompakt, du
 * Erlaubt sind HTML, CSS, JavaScript, Browser APIs, SVG und Canvas.
 * Dummy-Daten werden lokal im Browser erzeugt.
 
+## Lokale Hilfswerkzeuge
+
+* Fuer kleine, klar abgegrenzte Nebenaufgaben kann bei Bedarf `pi` mit dem lokalen LM-Studio-Modell `qwen/qwen3.5-9b` verwendet werden.
+* Dieses lokale Modell ist nur ein Hilfswerkzeug fuer Aufgaben mit wenig Kontext, z. B. kurze Reviews, knappe Textvorschlaege oder kleine Plausibilitaetschecks.
+* Ergebnisse von `pi` muessen durch Codex oder manuelle Pruefung validiert werden, bevor sie als Projektstand gelten.
+
+Beispiel fuer einen kleinen Read-only-Check:
+
+```bash
+pi --provider lmstudio --model qwen/qwen3.5-9b --no-session --tools read,grep,find,ls -p "Pruefe kurz, ob index.html alle erwarteten Dashboard-Container enthaelt. Antworte knapp mit PASS/FAIL und maximal drei Findings."
+```
+
 ## Zentrale Architekturentscheidung
 
 Die Anwendung soll gut strukturiert bleiben. Der Datenfluss lautet:
