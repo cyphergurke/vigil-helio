@@ -8,7 +8,7 @@
   }
 
   function renderFallback() {
-    if (globalThis.__HELIO_ODDITY_MODULE_LOADED__) return;
+    if (globalThis.__VIGIL_HELIO_MODULE_LOADED__) return;
 
     const missionOverview = document.getElementById("mission-overview");
     const simulationControls = document.getElementById("simulation-controls");

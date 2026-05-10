@@ -1,4 +1,4 @@
-# Meilensteine: HELIO-ODDITY Console
+# Meilensteine: VIGIL-HELIO Console
 
 Dieses Dokument leitet aus den Anforderungen in `docs/requirements.md` eine umsetzbare Roadmap fuer die Vanilla-JavaScript-Webapp ab. Die Reihenfolge ist so gewaehlt, dass zuerst ein stabiles Fundament entsteht und danach die operativen, wissenschaftlichen und interaktiven Funktionen ergaenzt werden.
 

@@ -1,6 +1,6 @@
 # Architektur
 
-Dieses Dokument definiert die technische Zielstruktur der HELIO-ODDITY Console. Ziel ist eine wartbare Vanilla-JavaScript-Anwendung ohne Framework, ohne Build-System und ohne unkontrollierte globale DOM-Skripte.
+Dieses Dokument definiert die technische Zielstruktur der VIGIL-HELIO Console. Ziel ist eine wartbare Vanilla-JavaScript-Anwendung ohne Framework, ohne Build-System und ohne unkontrollierte globale DOM-Skripte.
 
 ## Leitprinzip
 

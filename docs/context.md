@@ -4,7 +4,7 @@ Dieses Dokument fasst die wichtigsten Informationen fuer neue Codex-Sessions zus
 
 ## Projekt
 
-**Name:** HELIO-ODDITY Console  
+**Name:** VIGIL-HELIO Console  
 **Typ:** framework-freie Vanilla-JavaScript-Webapp  
 **Ziel:** Simulation einer Instrument-Operations-Konsole fuer eine fiktive ESA/Vigil-nahe Sonnenmission.
 

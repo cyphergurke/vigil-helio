@@ -1,6 +1,6 @@
 # Datenmodell
 
-Dieses Dokument beschreibt die geplanten Datenstrukturen der HELIO-ODDITY Console. Die Modelle sind bewusst schlicht gehalten, damit sie direkt in Vanilla JavaScript ohne Build-System nutzbar sind.
+Dieses Dokument beschreibt die geplanten Datenstrukturen der VIGIL-HELIO Console. Die Modelle sind bewusst schlicht gehalten, damit sie direkt in Vanilla JavaScript ohne Build-System nutzbar sind.
 
 ## App State
 

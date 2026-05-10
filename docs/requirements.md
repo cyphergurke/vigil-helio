@@ -1,6 +1,6 @@
 Hier ist ein belastbares Konzept als **Anforderungsdokument**, noch ohne Code.
 
-# Projektidee: **HELIO-ODDITY Console**
+# Projektidee: **VIGIL-HELIO Console**
 
 Eine framework-freie Webanwendung zur Simulation einer Instrument-Operations-Konsole für eine fiktive ESA/Vigil-nahe Sonnenmission.
 

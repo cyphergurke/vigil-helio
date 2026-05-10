@@ -24,7 +24,7 @@ Lies zuerst:
 - docs/decisions.md
 
 Aufgabe:
-Erstelle die initiale Vanilla-JS-App-Struktur fuer die HELIO-ODDITY Console.
+Erstelle die initiale Vanilla-JS-App-Struktur fuer die VIGIL-HELIO Console.
 
 Lege gemaess docs/start-checklist.md an:
 - index.html

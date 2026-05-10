@@ -188,13 +188,13 @@ export function startApp(root = document) {
     runSimulationTick(state, root);
   }, state.simulation.tickMs);
 
-  globalThis.__HELIO_ODDITY_STATE__ = state;
+  globalThis.__VIGIL_HELIO_STATE__ = state;
 
   return state;
 }
 
 if (typeof document !== "undefined") {
-  globalThis.__HELIO_ODDITY_MODULE_LOADED__ = true;
+  globalThis.__VIGIL_HELIO_MODULE_LOADED__ = true;
   startApp(document);
 }
 
