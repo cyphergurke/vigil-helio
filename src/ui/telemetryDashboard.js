@@ -7,65 +7,85 @@ const TELEMETRY_CARDS = [
     label: "Detector Temperature",
     unit: "C",
     digits: 1,
-    sparkline: true
+    sparkline: true,
+    purpose: "Detector safety",
+    impact: "Thermal drift can suspend science acquisition."
   },
   {
     field: "opticsBenchTemperatureC",
     label: "Optics Bench Temperature",
     unit: "C",
-    digits: 1
+    digits: 1,
+    purpose: "Optical stability",
+    impact: "Bench drift reduces image calibration confidence."
   },
   {
     field: "powerConsumptionW",
     label: "Power Consumption",
     unit: "W",
-    digits: 0
+    digits: 0,
+    purpose: "Power margin",
+    impact: "Out-of-family power can force mode changes."
   },
   {
     field: "dataRateMbps",
     label: "Data Rate",
     unit: "Mbit/s",
     digits: 1,
-    sparkline: true
+    sparkline: true,
+    purpose: "Downlink capacity",
+    impact: "Low rate delays image product return."
   },
   {
     field: "onboardStoragePercent",
     label: "Onboard Storage",
     unit: "%",
     digits: 0,
-    sparkline: true
+    sparkline: true,
+    purpose: "Storage pressure",
+    impact: "High fill level risks acquisition pauses."
   },
   {
     field: "pointingErrorArcsec",
     label: "Pointing Error",
     unit: "arcsec",
-    digits: 2
+    digits: 2,
+    purpose: "Pointing quality",
+    impact: "Poor pointing degrades science products."
   },
   {
     field: "radiationCounterCps",
     label: "Radiation Counter",
     unit: "cps",
     digits: 0,
-    sparkline: true
+    sparkline: true,
+    purpose: "Radiation environment",
+    impact: "Radiation spikes can protectively limit operations."
   },
   {
     field: "instrumentVoltageV",
     label: "Instrument Voltage",
     unit: "V",
-    digits: 2
+    digits: 2,
+    purpose: "Power bus health",
+    impact: "Voltage excursions can invalidate commands."
   },
   {
     field: "cpuLoadPercent",
     label: "CPU Load",
     unit: "%",
     digits: 0,
-    sparkline: true
+    sparkline: true,
+    purpose: "Onboard processing",
+    impact: "Sustained load can delay compression and products."
   },
   {
     field: "compressionRatio",
     label: "Compression Ratio",
     unit: "x",
-    digits: 1
+    digits: 1,
+    purpose: "Data handling",
+    impact: "Compression affects rate, storage and product fidelity."
   }
 ];
 
@@ -78,9 +98,13 @@ export function renderTelemetryDashboard(container, state) {
 
   container.innerHTML = `
     <h2>
-      Telemetry
+      Instrument Health
       <span class="status-pill status-${overallStatus}">${escapeHtml(overallStatus)}</span>
     </h2>
+    <div class="panel-summary">
+      <strong>${escapeHtml(formatHealthSummary(statuses))}</strong>
+      <span>Hardware and instrument telemetry only. Solar activity is tracked in the Science Situation workspace.</span>
+    </div>
     <div class="telemetry-grid">
       ${TELEMETRY_CARDS.map((card) => renderTelemetryCard(card, sample, statuses, state)).join("")}
     </div>
@@ -106,6 +130,10 @@ function renderTelemetryCard(card, sample, statuses, state) {
       <div class="telemetry-meta">
         <span>Status</span>
         <strong class="status-text-${status}">${escapeHtml(status)}</strong>
+      </div>
+      <div class="telemetry-purpose">
+        <span>${escapeHtml(card.purpose)}</span>
+        <p>${escapeHtml(card.impact)}</p>
       </div>
       <div class="telemetry-meta">
         <span>Sample</span>
@@ -175,6 +203,16 @@ function getOverallStatus(statuses) {
   if (values.includes("critical")) return "critical";
   if (values.includes("warning")) return "warning";
   return "normal";
+}
+
+function formatHealthSummary(statuses) {
+  const values = Object.values(statuses);
+  const criticalCount = values.filter((status) => status === "critical").length;
+  const warningCount = values.filter((status) => status === "warning").length;
+
+  if (criticalCount) return `${criticalCount} critical technical channel${criticalCount === 1 ? "" : "s"}`;
+  if (warningCount) return `${warningCount} warning technical channel${warningCount === 1 ? "" : "s"}`;
+  return "All technical channels nominal";
 }
 
 function escapeHtml(value) {

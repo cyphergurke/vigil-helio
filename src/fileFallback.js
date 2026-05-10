@@ -16,8 +16,10 @@
     const solarMonitor = document.getElementById("solar-monitor");
     const imageViewer = document.getElementById("image-viewer");
     const commandPanel = document.getElementById("command-panel");
-    const activeAlerts = document.getElementById("active-alerts");
-    const operationsLog = document.getElementById("operations-log");
+    const hardwareAlerts = document.getElementById("hardware-alerts");
+    const hardwareLog = document.getElementById("hardware-log");
+    let scienceAlerts = document.getElementById("science-alerts");
+    let scienceLog = document.getElementById("science-log-stream");
     const now = new Date().toISOString();
 
     if (missionOverview) {
@@ -70,7 +72,17 @@
           <div><span class="panel-kicker">Flux</span><strong>147 sfu</strong></div>
           <div><span class="panel-kicker">Flare Risk</span><strong>18%</strong></div>
         </div>
+        <div class="solar-response-grid">
+          <section id="science-alerts" class="science-widget-pane" aria-labelledby="science-alerts-title">
+            <h2 id="science-alerts-title">Solar Sensor Alerts</h2>
+          </section>
+          <section id="science-log-stream" class="science-widget-pane" aria-labelledby="science-log-stream-title">
+            <h2 id="science-log-stream-title">Science Solar Log</h2>
+          </section>
+        </div>
       `;
+      scienceAlerts = document.getElementById("science-alerts");
+      scienceLog = document.getElementById("science-log-stream");
     }
 
     if (imageViewer) {
@@ -92,25 +104,51 @@
       `;
     }
 
-    if (activeAlerts) {
-      activeAlerts.innerHTML = `
-        <h2>Active Alerts <span class="status-pill status-normal">Clear</span></h2>
+    if (hardwareAlerts) {
+      hardwareAlerts.innerHTML = `
+        <h2>Hardware Alerts <span class="status-pill status-normal">Clear</span></h2>
         <div class="alert-row">
-          <span>Current alert state</span>
-          <strong>No active alerts</strong>
+          <span>Current hardware state</span>
+          <strong>No active hardware alerts</strong>
         </div>
       `;
     }
 
-    if (operationsLog) {
-      operationsLog.innerHTML = `
-        <h2>Operations Log</h2>
+    if (scienceAlerts) {
+      scienceAlerts.innerHTML = `
+        <h2>Solar Sensor Alerts <span class="status-pill status-normal">Clear</span></h2>
+        <div class="alert-row">
+          <span>Current science state</span>
+          <strong>No active solar sensor alerts</strong>
+        </div>
+      `;
+    }
+
+    if (hardwareLog) {
+      hardwareLog.innerHTML = `
+        <h2>Hardware / Command Log</h2>
         <ul class="log-list">
           <li class="log-entry">
             <span>${formatTimestamp(now)}</span>
             <strong>INFO</strong>
             <span>Simulation</span>
+            <span>--</span>
             <span>Simulation started</span>
+          </li>
+        </ul>
+      `;
+    }
+
+    if (scienceLog) {
+      scienceLog.innerHTML = `
+        <h2>Science Solar Log</h2>
+        <ul class="log-list">
+          <li class="log-entry">
+            <span>--</span>
+            <strong>INFO</strong>
+            <span>Solar Activity</span>
+            <span>--</span>
+            <span>No science event log entries</span>
           </li>
         </ul>
       `;

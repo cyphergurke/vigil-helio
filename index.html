@@ -32,40 +32,70 @@
         </div>
         <div class="status-pill status-normal">Simulation Shell</div>
       </div>
+      <section id="simulation-controls" class="header-controls" aria-labelledby="simulation-controls-title">
+        <h2 id="simulation-controls-title">Simulation Controls</h2>
+      </section>
+      <nav class="page-tabs" aria-label="Dashboard pages">
+        <button class="page-tab" type="button" data-page-target="mission">Mission Ops</button>
+        <button class="page-tab" type="button" data-page-target="science">Solar Science</button>
+      </nav>
     </header>
 
     <main class="console-grid" aria-label="Mission console">
-      <section id="mission-overview" class="panel panel-wide" aria-labelledby="mission-overview-title">
-        <h2 id="mission-overview-title">Mission Overview</h2>
-      </section>
+      <article class="dashboard-page dashboard-page-mission" data-page="mission" aria-labelledby="mission-page-title">
+        <section class="workspace workspace-hardware" aria-labelledby="hardware-workspace-title">
+          <div class="workspace-header">
+            <p class="eyebrow">Page 1 / Mission Operations</p>
+            <h2 id="mission-page-title">Missionsdaten, Hardware und Control</h2>
+          </div>
 
-      <section id="simulation-controls" class="panel" aria-labelledby="simulation-controls-title">
-        <h2 id="simulation-controls-title">Simulation Controls</h2>
-      </section>
+          <section id="technical-operations" class="panel technical-operations-panel" aria-labelledby="technical-operations-title">
+            <h2 id="technical-operations-title">Mission Overview and Instrument Health</h2>
+            <div id="mission-overview" class="technical-overview-block" aria-labelledby="mission-overview-title">
+              <h2 id="mission-overview-title">Mission Overview</h2>
+            </div>
+            <div id="telemetry-dashboard" class="technical-health-block" aria-labelledby="telemetry-dashboard-title">
+              <h2 id="telemetry-dashboard-title">Telemetry Dashboard</h2>
+            </div>
+          </section>
+        </section>
 
-      <section id="telemetry-dashboard" class="panel" aria-labelledby="telemetry-dashboard-title">
-        <h2 id="telemetry-dashboard-title">Telemetry Dashboard</h2>
-      </section>
+        <section class="workspace workspace-mission-response" aria-labelledby="mission-response-title">
+          <div class="workspace-header">
+            <p class="eyebrow">Hardware Response / Mission Commands</p>
+            <h2 id="mission-response-title">Hardware Alerts, Logs and Control Commands</h2>
+          </div>
 
-      <section id="solar-monitor" class="panel" aria-labelledby="solar-monitor-title">
-        <h2 id="solar-monitor-title">Solar Activity Monitor</h2>
-      </section>
+          <section id="hardware-alerts" class="panel" aria-labelledby="hardware-alerts-title">
+            <h2 id="hardware-alerts-title">Hardware Alerts</h2>
+          </section>
 
-      <section id="image-viewer" class="panel" aria-labelledby="image-viewer-title">
-        <h2 id="image-viewer-title">Image Viewer</h2>
-      </section>
+          <section id="command-panel" class="panel" aria-labelledby="command-panel-title">
+            <h2 id="command-panel-title">Mission Command Panel</h2>
+          </section>
 
-      <section id="command-panel" class="panel" aria-labelledby="command-panel-title">
-        <h2 id="command-panel-title">Command Panel</h2>
-      </section>
+          <section id="hardware-log" class="panel panel-wide" aria-labelledby="hardware-log-title">
+            <h2 id="hardware-log-title">Hardware / Command Log</h2>
+          </section>
+        </section>
+      </article>
 
-      <section id="active-alerts" class="panel" aria-labelledby="active-alerts-title">
-        <h2 id="active-alerts-title">Active Alerts</h2>
-      </section>
+      <article class="dashboard-page dashboard-page-science" data-page="science" aria-labelledby="science-page-title">
+        <section class="workspace workspace-science" aria-labelledby="science-workspace-title">
+          <div class="workspace-header">
+            <p class="eyebrow">Page 2 / Solar Science</p>
+            <h2 id="science-page-title">Sensor Data, Solar Activity and Science Alerts</h2>
+          </div>
 
-      <section id="operations-log" class="panel panel-wide" aria-labelledby="operations-log-title">
-        <h2 id="operations-log-title">Operations Log</h2>
-      </section>
+          <section id="solar-monitor" class="panel" aria-labelledby="solar-monitor-title">
+            <h2 id="solar-monitor-title">Solar Activity Monitor</h2>
+          </section>
+
+          <section id="image-viewer" class="panel" aria-labelledby="image-viewer-title">
+            <h2 id="image-viewer-title">Science Image Viewer</h2>
+          </section>
+        </section>
+      </article>
     </main>
   </div>
 
