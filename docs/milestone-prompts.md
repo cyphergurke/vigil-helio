@@ -773,6 +773,133 @@ Verifikation:
 - requirements.md gegen Features abgleichen
 ```
 
+## M9.1 - Hardware- und Solar-Bereiche trennen
+
+```text
+Lies zuerst:
+- docs/context.md
+- docs/architecture.md
+- docs/data-model.md
+- docs/milestones/README.md
+- docs/requirements.md
+
+Aufgabe:
+Schaerfe die Informationsarchitektur der Console, indem Hardware-/Instrumentenbetrieb und Solar-/Science-Lage klar getrennt werden.
+
+Umfang:
+- bestehende Panels und Widgets analysieren
+- Hardware / Instrument Health als eigenen Arbeitsbereich oder klar getrennte Panel-Gruppe definieren
+- Solar Activity / Science Events als eigenen Arbeitsbereich oder klar getrennte Panel-Gruppe definieren
+- Mission Overview als globale Zusammenfassung erhalten
+- bestehende Datenmodelle und Module weiterverwenden
+- Navigation oder Bereichsumschaltung nur einfuehren, wenn sie ohne Framework und ohne grosse Architekturverschiebung passt
+
+Akzeptanzkriterien:
+- Hardware-Zustand und Solar-Lage sind auf einen Blick unterscheidbar
+- Nutzer koennen technische Probleme getrennt von Science Events scannen
+- keine relevanten bestehenden Daten verschwinden
+- Layout bleibt Desktop und Mobile bedienbar
+- keine neue externe Abhaengigkeit
+
+Nicht tun:
+- kein Backend
+- keine neue Routing-Bibliothek
+- keine komplette Neuentwicklung der App
+- keine fachliche Vermischung von Hardware- und Science-Regeln
+
+Verifikation:
+- Desktop und Mobile Viewport pruefen
+- alle Hauptbereiche einmal bedienen oder sichtbar pruefen
+- Console pruefen
+```
+
+## M9.2 - Alert-Gruppierung und Widget-Hierarchie
+
+```text
+Lies zuerst:
+- docs/context.md
+- docs/architecture.md
+- docs/data-model.md
+- docs/milestones/README.md
+
+Aufgabe:
+Verbessere die Logik der Karten, Widgets und Alerts, damit operative Prioritaet klarer sichtbar wird.
+
+Umfang:
+- Hardware Alerts / Instrument Alerts getrennt von Solar Alerts / Science Events darstellen
+- Active Alerts fachlich gruppieren, ohne den zentralen Alarmstatus zu verlieren
+- Operations Log als historischen Gesamtstrom beibehalten
+- Kartenlogik pruefen:
+  - Primaerstatus
+  - Detailwerte
+  - Verlauf
+  - moegliche operative Auswirkung
+- redundante oder unklare Widget-Inhalte zusammenfassen
+- Statusfarben und Statuslabels konsistent halten
+
+Akzeptanzkriterien:
+- aktive Hardware-Probleme und aktive Science Events sind getrennt sichtbar
+- kritische Zustaende dominieren visuell nachvollziehbar
+- Log- und Alert-Flut bleibt begrenzt
+- Karten erklaeren ihren operativen Zweck besser als reine Zahlenkaesten
+- keine Validierungs- oder Simulationslogik wandert in UI-Module
+
+Nicht tun:
+- keine neuen Science- oder Hardware-Features ohne Bezug zur Struktur
+- keine grossen visuellen Rebrands
+- keine externen UI-Libraries
+
+Verifikation:
+- technische und wissenschaftliche Alerts ausloesen oder simulieren
+- Active Alerts und Operations Log vergleichen
+- Desktop/Mobile auf Ueberlauf pruefen
+```
+
+## M9.3 - Command Panel Nutzerfuehrung
+
+```text
+Lies zuerst:
+- docs/context.md
+- docs/architecture.md
+- docs/data-model.md
+- docs/milestones/README.md
+
+Aufgabe:
+Mache das Command Panel verstaendlicher und operativ gefuehrter.
+
+Umfang:
+- Ablauf sichtbar machen:
+  - Select
+  - Parameter
+  - Preview
+  - Validate
+  - Confirm
+  - Queue / Uplink
+- fuer blockierte Commands konkrete Ursache und naechsten Schritt anzeigen
+- kritische Commands deutlicher markieren
+- Command-History und aktuellen Lifecycle-Status besser lesbar darstellen
+- Command-Service und Command-Rules als Quelle fuer Validierung und Statuslogik beibehalten
+- keine Commands direkt ohne Preview/Validierung ausfuehren
+
+Akzeptanzkriterien:
+- ein Nutzer versteht ohne Codekenntnis, was als Naechstes zu tun ist
+- ungueltige Commands nennen Grund und Korrekturhinweis
+- kritische Commands sind vor dem Queue-Schritt eindeutig erkennbar
+- Statusverlauf ist kompakt und nachvollziehbar
+- UI enthaelt keine fachlichen Validierungsregeln
+
+Nicht tun:
+- keine echte externe Kommunikation
+- keine Server-Abhaengigkeit
+- keine zusaetzlichen Command-Typen nur fuer Demo-Effekt
+
+Verifikation:
+- jeden Command-Typ auswaehlen
+- gueltige und ungueltige Commands testen
+- kritische Bestaetigung testen
+- COMMAND-Logeintraege pruefen
+```
+
 ## Prompt fuer Review nach jedem Meilenstein
 
 ```text

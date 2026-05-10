@@ -82,36 +82,28 @@ Diese Trennung verhindert, dass Simulationslogik, Validierung, Logging und DOM-M
 * UI darf keine fachlichen Simulationsdaten erzeugen.
 * Rules und Services werden als eigene Module gepflegt.
 
-## ADR-005: Canvas oder SVG fuer den Image Viewer
+## ADR-005: Canvas fuer den Image Viewer
 
 **Datum:** 2026-05-09  
-**Status:** vorgeschlagen
+**Status:** akzeptiert
 
 ### Entscheidung
 
-Der Simulated Image Viewer soll mit Canvas oder SVG umgesetzt werden. Die konkrete Wahl wird bei M4 getroffen.
+Der Simulated Image Viewer wird mit Canvas umgesetzt. SVG bleibt fuer kleine UI-Grafiken wie Sparklines geeignet, aber die Sonnenansicht und ihre Datenprodukte werden in einem Canvas gezeichnet.
 
 ### Begruendung
 
-Die Sonnenansicht braucht technische Overlays, aktive Regionen, Vektoren und unterschiedliche Datenprodukte. Beide Browser-Technologien sind ohne externe Abhaengigkeiten geeignet.
+Die Sonnenansicht braucht technische Overlays, aktive Regionen, Magnetfeld-Vektoren und sechs unterschiedliche Datenprodukte inklusive Noise- und Heatmap-artiger Darstellungen. Canvas passt besser zu generativer Pixelvisualisierung, haeufiger Neuzeichnung und responsiver Skalierung ohne externe Visualisierungsbibliothek.
 
-### Vorlaeufige Bewertung
+### Verworfene Alternative
 
-Canvas ist wahrscheinlich besser fuer:
-
-* fluessige generative Visualisierung
-* Noise Maps
-* haeufige Neuzeichnung
-
-SVG ist wahrscheinlich besser fuer:
-
-* einfach inspizierbare Overlays
-* einzelne interaktive Regionen
-* deklarative Vektorobjekte
+SVG wurde fuer den Viewer verworfen, weil Noise Maps und produktabhaengige Flaechenfaerbung dort deutlich mehr DOM-Knoten oder aufwendige Filter erfordern wuerden. Fuer einzelne Overlays waere SVG gut geeignet, aber der Gesamtviewer profitiert staerker von einem einheitlichen Canvas-Zeichenpass.
 
 ### Konsequenzen
 
-Die Entscheidung wird spaet genug getroffen, damit Telemetrie, Science State und Datenprodukte vorher klar sind.
+* Der Viewer rendert aus dem zentralen Science State in ein Canvas.
+* Resize-Logik setzt die Canvas-Aufloesung pro Renderpass passend zur sichtbaren Groesse.
+* Overlays bleiben bewusst technisch und einfach, bis spaetere Meilensteine mehr Interaktion verlangen.
 
 ## ADR-006: Logging als zentrale Querschnittsfunktion
 

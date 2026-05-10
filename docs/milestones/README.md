@@ -195,6 +195,50 @@ Dieses Dokument leitet aus den Anforderungen in `docs/requirements.md` eine umse
 * Die Bedienung bleibt auch bei aktiven Alarmen und laufenden Kommandos verstaendlich
 * Der Code ist modular genug, dass Simulation, Rendering, Validierung, Logging und Alarmregeln getrennt nachvollziehbar sind
 
+## M9: Operations-Struktur und Bedienlogik schaerfen
+
+**Ziel:** Die Console soll nicht nur vollstaendig wirken, sondern operativ klarer werden. Hardware-/Instrumentenbetrieb, Solar-Science-Lage und Command-Vorbereitung sollen jeweils eigene, verstaendliche Arbeitsbereiche bekommen.
+
+**Ausgangsproblem:**
+
+* Karten und Widgets wirken teilweise wie gleichwertige Datenkaesten, obwohl manche operative Prioritaet haben.
+* Hardware-Alerts und Solar-/Science-Alerts sind fachlich unterschiedlich, werden aber noch zu stark gemeinsam dargestellt.
+* Das Command Panel ist funktional vorhanden, aber der Nutzerfuehrung fehlt noch ein klarer Ablauf von Auswahl ueber Validierung bis Uplink.
+
+**Umfang:**
+
+* Informationsarchitektur ueberarbeiten:
+  * Hardware / Instrument Health als eigener Arbeitsbereich oder klar getrennte Panel-Gruppe
+  * Solar Activity / Science Events als eigener Arbeitsbereich oder klar getrennte Panel-Gruppe
+  * Mission Overview als globale Zusammenfassung beibehalten
+* Alert-Darstellung fachlich trennen:
+  * Hardware Alerts / Instrument Alerts
+  * Solar Alerts / Science Events
+  * Operations Log bleibt als historischer Gesamtstrom erhalten
+* Karten- und Widget-Logik schaerfen:
+  * Primaerstatus, Detailwerte, Verlauf und Empfehlung klar unterscheiden
+  * unklare oder redundante Karten zusammenfassen
+  * Statushierarchie fuer `normal`, `warning`, `critical` konsistent machen
+* Command Panel ueberarbeiten:
+  * Ablauf sichtbar machen: Select -> Parameter -> Preview -> Validate -> Confirm -> Queue/Uplink
+  * erklaeren, warum ein Command gerade blockiert oder erlaubt ist
+  * kritische Commands deutlicher markieren
+  * letzte Command-History besser lesbar machen
+
+**Akzeptanzkriterien:**
+
+* Hardware- und Solar-Probleme sind auf einen Blick unterscheidbar.
+* Nutzer koennen gezielt zu Hardware Health, Solar Activity und Commands wechseln oder diese Bereiche klar getrennt scannen.
+* Command Panel ist ohne Kenntnis des Codes verstaendlich bedienbar.
+* Alerts verlieren nicht ihre zentrale Sichtbarkeit, sind aber fachlich gruppiert.
+* Keine neue externe Abhaengigkeit und keine Abkehr von Vanilla JS.
+
+**Nicht tun:**
+
+* keine neue Backend- oder Routing-Abhaengigkeit
+* keine komplette Neuentwicklung des Dashboards
+* keine fachliche Vermischung von Hardware-Regeln und Science-Regeln
+
 ## Empfohlene Lieferreihenfolge
 
 1. M0 - Projektgrundlage und statische Shell
@@ -206,5 +250,6 @@ Dieses Dokument leitet aus den Anforderungen in `docs/requirements.md` eine umse
 7. M4 - Simulated Image Viewer
 8. M7 - Command Preparation Panel
 9. M8 - Integration, Robustheit und Portfolio-Polish
+10. M9 - Operations-Struktur und Bedienlogik schaerfen
 
 M5 und M6 sind bewusst vor den spaeteren Visualisierungen empfohlen, weil Logging und Alarmregeln als Querschnittsfunktionen fast alle weiteren Module stuetzen.
