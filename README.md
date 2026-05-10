@@ -1,6 +1,6 @@
-# HELIO-ODDITY Console
+# VIGIL-HELIO Console
 
-Framework-free Vanilla JavaScript demo for a simulated MAGPIE solar-instrument operations console. The app runs locally in the browser and generates all telemetry, science, alert, image and command data on the client.
+Framework-free Vanilla JavaScript demo for a simulated MAGPIE solar-instrument operations console, inspired by the upcoming ESA Vigil mission. The app runs locally in the browser and generates all telemetry, science, alert, image and command data on the client.
 
 ## Run
 
