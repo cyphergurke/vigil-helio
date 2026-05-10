@@ -21,6 +21,8 @@ export const SCIENCE_HISTORY_FIELDS = [
   "solarWindEstimateKms"
 ];
 
+export const DEFAULT_COMMAND_TYPE = "SET_MODE_SCIENCE";
+
 export function createInitialState() {
   const now = new Date().toISOString();
 
@@ -75,6 +77,13 @@ function createInitialMissionState(now) {
     communicationDelaySeconds: 300,
     groundStationStatus: "CONNECTED",
     instrumentMode: "NOMINAL",
+    pendingInstrumentMode: null,
+    acquisitionState: "IDLE",
+    scienceCadence: "STOPPED",
+    calibrationStatus: "STANDBY",
+    compressionEnabled: false,
+    exposureMs: 100,
+    lastVerifiedCommand: null,
     lastContactAt: now,
     dataRateMbps: 0,
     spaceWeatherLevel: "QUIET",
@@ -118,8 +127,9 @@ function createInitialScienceSample(now) {
 function createInitialUiState() {
   return {
     selectedDataProduct: "WHITE_LIGHT",
-    selectedCommandType: "SET_MODE_SCIENCE",
+    selectedCommandType: DEFAULT_COMMAND_TYPE,
     commandDraftParameters: {},
-    activePanel: "dashboard"
+    commandDraft: null,
+    activePanel: "mission"
   };
 }

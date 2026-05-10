@@ -20,7 +20,16 @@ import { updateMission } from "./simulation/mission.js";
 import { createScienceSample } from "./simulation/science.js";
 import { createTelemetrySample } from "./simulation/telemetry.js";
 import { renderApp } from "./ui/render.js";
+import { bindImageViewerControls } from "./ui/imageViewer.js";
 import { bindSimulationControls } from "./ui/simulationControls.js";
+import { bindCommandPanel, createDraftForSelection, ensureCommandDraft } from "./ui/commandPanel.js";
+import {
+  cancelCommandLifecycles,
+  setCommandConfirmation,
+  startCommandLifecycle,
+  updateCommandDraft,
+  validateCommandDraft
+} from "./services/commands.js";
 
 export function runSimulationTick(state, root = document) {
   if (!state.simulation.running) return state;
@@ -101,6 +110,7 @@ export function resumeSimulation(state, root = document) {
 }
 
 export function resetSimulation(state, root = document) {
+  cancelCommandLifecycles(state);
   const freshState = resetState();
   Object.keys(state).forEach((key) => {
     delete state[key];
@@ -123,10 +133,55 @@ export function startApp(root = document) {
     message: "Simulation started"
   });
   renderApp(state, root);
+  bindDashboardPageNavigation(root, state);
   bindSimulationControls(root.getElementById("simulation-controls"), {
     pause: () => pauseSimulation(state, root),
     resume: () => resumeSimulation(state, root),
     reset: () => resetSimulation(state, root)
+  });
+  bindImageViewerControls(root.getElementById("image-viewer"), {
+    selectDataProduct: (productId) => {
+      state.ui.selectedDataProduct = productId;
+      renderApp(state, root);
+    }
+  });
+  bindCommandPanel(root.getElementById("command-panel"), {
+    selectType: (type) => {
+      state.ui.commandDraft = createDraftForSelection(state.ui.commandDraft, type);
+      state.ui.selectedCommandType = type;
+      state.ui.commandDraftParameters = state.ui.commandDraft.parameters;
+      renderApp(state, root);
+    },
+    updateParameter: (name, value) => {
+      const draft = ensureCommandDraft(state);
+      const nextParameters = {
+        ...draft.parameters,
+        [name]: value
+      };
+      state.ui.commandDraft = updateCommandDraft(draft, draft.type, nextParameters);
+      state.ui.commandDraftParameters = state.ui.commandDraft.parameters;
+      renderApp(state, root);
+    },
+    confirmSafety: (confirmed) => {
+      setCommandConfirmation(state, confirmed);
+      renderApp(state, root);
+    },
+    validate: () => {
+      validateCommandDraft(state);
+      renderApp(state, root);
+    },
+    newDraft: () => {
+      state.ui.commandDraft = createDraftForSelection(null, state.ui.selectedCommandType);
+      state.ui.commandDraftParameters = state.ui.commandDraft.parameters;
+      renderApp(state, root);
+    },
+    queue: () => {
+      const draft = ensureCommandDraft(state);
+      startCommandLifecycle(state, draft.id, {
+        onUpdate: () => renderApp(state, root)
+      });
+      renderApp(state, root);
+    }
   });
 
   setInterval(() => {
@@ -141,6 +196,15 @@ export function startApp(root = document) {
 if (typeof document !== "undefined") {
   globalThis.__HELIO_ODDITY_MODULE_LOADED__ = true;
   startApp(document);
+}
+
+function bindDashboardPageNavigation(root, state) {
+  root.querySelectorAll("[data-page-target]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.ui.activePanel = button.dataset.pageTarget === "science" ? "science" : "mission";
+      renderApp(state, root);
+    });
+  });
 }
 
 function deriveSpaceWeatherLevel(scienceSample, scienceAnomalies = []) {
