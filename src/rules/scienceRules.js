@@ -6,6 +6,21 @@ const SCIENCE_ANOMALY_SOURCES = [
   "anomaly.science.activeRegionsMerging"
 ];
 
+export function evaluateScienceStatus(sample = {}) {
+  return {
+    sunspotNumber: getNumericStatus(sample.sunspotNumber, 130, 160),
+    meanMagneticFluxGauss: getNumericStatus(sample.meanMagneticFluxGauss, 1700, 2200),
+    activeRegionCount: getNumericStatus(sample.activeRegionCount, 8, 11),
+    flareProbabilityPercent: getNumericStatus(sample.flareProbabilityPercent, 55, 75),
+    cmeRisk: getCmeRiskStatus(sample.cmeRisk),
+    jellyfishEventScore: getNumericStatus(sample.jellyfishEventScore, 60, 80),
+    magneticComplexity: getMagneticComplexityStatus(sample.magneticComplexity),
+    solarWindEstimateKms: getNumericStatus(sample.solarWindEstimateKms, 560, 680),
+    solarRotationPhaseDeg: "normal",
+    predictedEvents: (sample.predictedEvents ?? []).length ? "warning" : "normal"
+  };
+}
+
 export function evaluateScienceAnomalies(sample = {}, history = {}) {
   const anomalies = [];
 
@@ -117,4 +132,23 @@ function isAbove(value, threshold) {
 function formatValue(value, unit) {
   if (!Number.isFinite(value)) return `invalid ${unit}`;
   return `${value}${unit ? ` ${unit}` : ""}`;
+}
+
+function getNumericStatus(value, warningThreshold, criticalThreshold) {
+  if (!Number.isFinite(value)) return "critical";
+  if (value >= criticalThreshold) return "critical";
+  if (value >= warningThreshold) return "warning";
+  return "normal";
+}
+
+function getCmeRiskStatus(cmeRisk) {
+  if (cmeRisk === "high") return "critical";
+  if (cmeRisk === "medium") return "warning";
+  return "normal";
+}
+
+function getMagneticComplexityStatus(magneticComplexity) {
+  if (magneticComplexity === "Delta") return "critical";
+  if (magneticComplexity === "Beta-Gamma") return "warning";
+  return "normal";
 }

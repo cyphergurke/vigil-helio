@@ -6,25 +6,39 @@ export function createScienceSample(
   previousSample = {},
   { tickCount = 0, now = new Date().toISOString() } = {}
 ) {
+  previousSample = previousSample ?? {};
+
   const jellyfishSurge = isInWindow(tickCount, 47, 4);
   const flareSurge = isInWindow(tickCount, 59, 5);
   const fluxSurge = isInWindow(tickCount, 71, 3);
-  const activeRegionsMerging = tickCount > 0 && tickCount % 83 >= 0 && tickCount % 83 <= 3;
+  const activeRegionsMerging = isInWindow(tickCount, 83, 3);
 
   const sunspotNumber = roundTo(generateSmoothValue(previousSample.sunspotNumber, 84, 46, 37, 4, tickCount, 20, 170), 0);
   const meanMagneticFluxGauss = roundTo(
-    generateSmoothValue(previousSample.meanMagneticFluxGauss, 1450, 520, 43, 55, tickCount, 600, 2700)
-      + (fluxSurge ? 430 : 0),
+    clamp(
+      generateSmoothValue(previousSample.meanMagneticFluxGauss, 1450, 520, 43, 55, tickCount, 600, 2700)
+        + (fluxSurge ? 430 : 0),
+      600,
+      2700
+    ),
     0
   );
   const flareProbabilityPercent = roundTo(
-    generateSmoothValue(previousSample.flareProbabilityPercent, 34, 30, 29, 4, tickCount, 2, 96)
-      + (flareSurge ? 36 : 0),
+    clamp(
+      generateSmoothValue(previousSample.flareProbabilityPercent, 34, 30, 29, 4, tickCount, 2, 96)
+        + (flareSurge ? 36 : 0),
+      0,
+      100
+    ),
     0
   );
   const jellyfishEventScore = roundTo(
-    generateSmoothValue(previousSample.jellyfishEventScore, 22, 42, 31, 5, tickCount, 0, 100)
-      + (jellyfishSurge ? 38 : 0),
+    clamp(
+      generateSmoothValue(previousSample.jellyfishEventScore, 22, 42, 31, 5, tickCount, 0, 100)
+        + (jellyfishSurge ? 38 : 0),
+      0,
+      100
+    ),
     0
   );
   const activeRegionCount = roundTo(
@@ -100,7 +114,7 @@ function getPredictedEvents({ jellyfishEventScore, flareProbabilityPercent, acti
 }
 
 function isInWindow(tickCount, period, width) {
-  if (tickCount <= 0) return false;
+  if (tickCount < period) return false;
   const phase = tickCount % period;
   return phase > 0 && phase <= width;
 }
